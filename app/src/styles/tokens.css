@@ -1,0 +1,19 @@
+:root {
+  --bg: #07090d;
+  --panel: #0e131a;
+  --panel-2: #141b24;
+  --border: #243040;
+  --text: #f1f5f9;
+  --muted: #8794a6;
+  --accent: #d11a28; /* callout red; dark enough for white text (contrast >= 4.5:1) */
+  --glow: #2dd4bf;
+
+  --rating-red: #ef4444;
+  --rating-orange: #f97316;
+  --rating-yellow: #eab308;
+  --rating-green: #22c55e;
+  --rating-blue: #3b82f6;
+
+  --font: 'Oswald', 'Arial Narrow', sans-serif;
+  --radius: 10px;
+}

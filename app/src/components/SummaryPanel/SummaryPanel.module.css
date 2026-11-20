@@ -1,0 +1,77 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.gauge {
+  position: relative;
+  width: 140px;
+  margin: 0 auto;
+}
+.track,
+.ring {
+  fill: none;
+  stroke-width: 8;
+}
+.track {
+  stroke: var(--panel-2);
+}
+.ring {
+  stroke: var(--rating-blue);
+  stroke-linecap: round;
+}
+.gaugeText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.gaugeLabel {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+.gaugeValue {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.remaining {
+  text-align: center;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+}
+.slots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.dim {
+  opacity: 0.4;
+}
+.slotLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.slotName {
+  font-weight: 500;
+}

@@ -1,0 +1,81 @@
+.reel {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.title {
+  margin-bottom: 6px;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  color: var(--glow);
+}
+.viewport {
+  position: relative;
+  overflow: hidden;
+  /* fade the rows towards the top and bottom edges */
+  mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent);
+}
+/* Idle spin: slides the strip up by one full copy of the list, then repeats (the copies line up,
+   so the loop is invisible). Distance and duration are set per reel. */
+.drift {
+  will-change: transform;
+}
+.drifting {
+  animation: reel-drift var(--drift-duration) linear infinite;
+}
+@keyframes reel-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--drift-distance));
+  }
+}
+.strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  will-change: transform;
+}
+.row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  text-align: center;
+  color: var(--muted);
+}
+.label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--text);
+}
+.sub {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+/* The glowing frame sits over the middle row; the strip moves underneath it. */
+.highlight {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  border: 1px solid var(--glow);
+  border-radius: 8px;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--glow) 45%, transparent);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

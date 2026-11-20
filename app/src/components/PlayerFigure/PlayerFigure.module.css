@@ -1,0 +1,21 @@
+/* No `fill` here: fills are set as attributes, and a CSS fill would override them. */
+
+/* Colours are screened onto the black cloth: black takes the colour, folds stay a little lighter. */
+.paint {
+  mix-blend-mode: screen;
+}
+/* The shade image darkens the folds of the recoloured cloth; it is white everywhere else. */
+.shade {
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+/* garments change colour smoothly when a player is assigned */
+.part {
+  transition: fill 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .part {
+    transition: none;
+  }
+}

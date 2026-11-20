@@ -1,0 +1,37 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #3a1210, var(--panel));
+}
+.empty {
+  justify-content: center;
+  min-height: 66px;
+  border-color: var(--border);
+  background: var(--panel);
+  color: var(--muted);
+}
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--text);
+  border-radius: 50%;
+  font-weight: 700;
+}
+.text {
+  min-width: 0;
+}
+.name {
+  font-weight: 700;
+  line-height: 1.2;
+}
+.meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}

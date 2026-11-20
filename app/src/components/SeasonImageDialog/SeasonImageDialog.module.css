@@ -1,0 +1,81 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30; /* above the season screen */
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgba(3, 5, 8, 0.88);
+}
+.dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 460px;
+  padding: 20px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--glow) 25%, transparent);
+}
+.title {
+  margin: 0;
+  text-align: center;
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+}
+/* the image is 1080×1920; keep that shape while it's being drawn */
+.frame {
+  display: grid;
+  place-items: center;
+  width: min(100%, calc(62vh * 9 / 16));
+  aspect-ratio: 9 / 16;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.note {
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+}
+.error {
+  margin: 0;
+  color: var(--rating-red);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+.actions button {
+  flex: 1 1 120px;
+  padding: 12px 8px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+.primary {
+  border: 0;
+  background: var(--glow);
+  color: #04110f;
+}
+.secondary {
+  border: 1px solid var(--border);
+  background: transparent;
+}

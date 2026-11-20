@@ -1,0 +1,104 @@
+.pitch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  /* The side padding (7%) keeps the stage, and so the boxes, inside the pitch's touchlines,
+     which the background draws at 6% and 94% of the width. */
+  padding: 12px 7% 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tabs {
+  position: relative;
+  display: flex;
+  gap: 8px;
+}
+.tab {
+  padding: 6px 22px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(7, 9, 13, 0.75);
+  letter-spacing: 0.14em;
+  cursor: pointer;
+}
+.tabActive {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+/* The stage keeps a fixed shape; everything inside is placed in percentages of it. */
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1400 / 700;
+  container-type: inline-size;
+}
+.stageSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.line {
+  stroke: var(--accent);
+  stroke-width: 2.5px;
+}
+.dot {
+  fill: var(--accent);
+  stroke: #fff;
+  stroke-width: 2px;
+}
+
+.callout {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  font-size: clamp(9px, 1.5cqw, 20px);
+}
+.calloutHeader {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.calloutBody {
+  flex: 1.3;
+  display: grid;
+  place-items: center;
+  padding: 0 6px;
+  overflow: hidden;
+  background: #fff;
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calloutEmpty .calloutBody {
+  background: rgba(255, 255, 255, 0.12);
+}
+.calloutEmpty {
+  opacity: 0.85;
+}
+
+@media (max-width: 480px) {
+  .pitch {
+    display: none;
+  }
+}

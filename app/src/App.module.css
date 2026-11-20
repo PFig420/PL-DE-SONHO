@@ -1,0 +1,56 @@
+.app {
+  min-height: 100vh;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+.left,
+.right,
+.centre {
+  min-width: 0;
+}
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  order: 1;
+}
+.right {
+  order: 2;
+}
+.centre {
+  order: 3;
+}
+.reels {
+  display: flex;
+  gap: 8px;
+}
+.error {
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+@media (min-width: 1024px) {
+  .main {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr) 280px;
+    align-items: start;
+  }
+  .left { order: 0; }
+  .centre { order: 0; height: calc(100vh - 100px); }
+  .centre > * { height: 100%; }
+  .right { order: 0; }
+}
+.simulate {
+  padding: 12px 8px;
+  border: 1px solid var(--glow);
+  border-radius: var(--radius);
+  background: transparent;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+}

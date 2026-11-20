@@ -1,0 +1,46 @@
+.race {
+  min-width: 0;
+}
+.heading {
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  color: var(--glow);
+  text-transform: uppercase;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.user {
+  border: 1px solid var(--glow);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--glow) 12%, transparent);
+}
+.place {
+  color: var(--muted);
+}
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.club {
+  margin-left: 6px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.goals {
+  font-size: 1.1rem;
+  font-weight: 700;
+}

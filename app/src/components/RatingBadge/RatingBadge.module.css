@@ -1,0 +1,15 @@
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-weight: 700;
+  color: #06090d;
+}
+.red { background: var(--rating-red); }
+.orange { background: var(--rating-orange); }
+.yellow { background: var(--rating-yellow); }
+.green { background: var(--rating-green); }
+.blue { background: var(--rating-blue); }
