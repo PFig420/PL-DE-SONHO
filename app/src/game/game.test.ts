@@ -2,7 +2,7 @@ import { ATTRIBUTE_KEYS } from '../data/attributes'
 import { strikers } from '../data/strikers'
 import type { Striker } from '../data/types'
 import { formatOverall, overall } from './overall'
-import { REPEAT_WEIGHT, pickSpin } from './pick'
+import { CLUB_STRIKER_BOOST, REPEAT_WEIGHT, clubWeights, pickSpin } from './pick'
 import { gameReducer, initialState, type Action, type GameState } from './reducer'
 import { mulberry32 } from './rng'
 
@@ -46,13 +46,42 @@ describe('pickSpin', () => {
     }
   })
 
-  it('makes every club equally likely at the start of a game', () => {
+  it('gives each club the same base plus 1 point per striker that can come up', () => {
+    // real data at the start of a game: clubs have 1 to 4 strikers
+    const names = [...new Set(strikers.map((s) => s.club))]
+    const byClub = names.map((n) => strikers.filter((s) => s.club === n))
+    const w = clubWeights(byClub, [])
+    const total = w.reduce((a, b) => a + b, 0)
+    byClub.forEach((list, i) => {
+      expect(w[i]).toBeCloseTo(1 / names.length + CLUB_STRIKER_BOOST * list.length, 10)
+    })
+    // with 18 clubs and 53 strikers: 4 strikers 6.25%, 3 → 5.59%, 2 → 4.94%, 1 → 4.28%
+    const chance = (count: number) => (1 / 18 + 0.01 * count) / total
+    if (names.length === 18 && strikers.length === 53) {
+      expect(chance(4)).toBeCloseTo(0.0625, 3)
+      expect(chance(1)).toBeCloseTo(0.0428, 3)
+    }
+  })
+
+  it("doesn't count the striker who just came up, and still lowers clubs for repeats", () => {
+    const byClub = [
+      [mk(1, 'A'), mk(2, 'A')],
+      [mk(3, 'B'), mk(4, 'B')],
+    ]
+    // 1 just came up: A's base is the mean of (0, 1) = 0.5, and only 1 striker can come up
+    expect(clubWeights(byClub, [1])).toEqual([0.5 / 2 + 0.01 * 1, 1 / 2 + 0.01 * 2])
+    // 3 came up earlier (repeat weight), 1 just now
+    expect(clubWeights(byClub, [3, 1])[1]).toBeCloseTo((REPEAT_WEIGHT + 1) / 2 / 2 + 0.01 * 2, 10)
+  })
+
+  it('picks clubs in proportion to those weights', () => {
     const list = [mk(1, 'Solo'), mk(2, 'B'), mk(3, 'B'), mk(4, 'B'), mk(5, 'B')]
+    const w = clubWeights([[list[0]], list.slice(1)], [])
     const rng = mulberry32(5)
     let solo = 0
     const n = 20000
     for (let i = 0; i < n; i++) if (pickSpin(list, [], rng).clubName === 'Solo') solo++
-    expect(solo / n).toBeCloseTo(0.5, 1)
+    expect(solo / n).toBeCloseTo(w[0] / (w[0] + w[1]), 1)
   })
 })
 

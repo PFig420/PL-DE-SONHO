@@ -46,9 +46,12 @@ const fullBuild = Object.fromEntries(
 ) as Slots
 
 describe('seasonReducer', () => {
-  const started = seasonReducer(initialSeasonState(), { type: 'START', result })
+  const opened = seasonReducer(initialSeasonState(), { type: 'START', result })
+  const started = seasonReducer(opened, { type: 'BEGIN', skipPlayback: false })
 
-  it('plays the rounds one by one', () => {
+  it('opens waiting for COMEÇAR ÉPOCA, then plays the rounds one by one', () => {
+    expect(opened).toMatchObject({ phase: 'ready', roundsShown: 0 })
+    expect(seasonReducer(opened, { type: 'TICK' })).toBe(opened) // nothing plays before the button
     expect(started).toMatchObject({ phase: 'playing', roundsShown: 0 })
     let s: SeasonState = started
     for (let i = 1; i <= 34; i++) {
@@ -59,16 +62,14 @@ describe('seasonReducer', () => {
     expect(seasonReducer(s, { type: 'TICK' })).toBe(s)
   })
 
-  it('skips to the end with SKIP or reduced motion', () => {
+  it('skips to the end with SKIP, or with reduced motion when COMEÇAR ÉPOCA is pressed', () => {
     expect(seasonReducer(started, { type: 'SKIP' })).toMatchObject({ phase: 'done', roundsShown: 34 })
-    expect(seasonReducer(initialSeasonState(), { type: 'START', result, skipPlayback: true })).toMatchObject({
-      phase: 'done',
-      roundsShown: 34,
-    })
+    expect(seasonReducer(opened, { type: 'BEGIN', skipPlayback: true })).toMatchObject({ phase: 'done', roundsShown: 34 })
   })
 
-  it('starts only from idle, and closes', () => {
-    expect(seasonReducer(started, { type: 'START', result: makeResult(2) })).toBe(started)
+  it('starts only from idle, begins only once, and closes', () => {
+    expect(seasonReducer(opened, { type: 'START', result: makeResult(2) })).toBe(opened)
+    expect(seasonReducer(started, { type: 'BEGIN', skipPlayback: false })).toBe(started)
     const done = seasonReducer(started, { type: 'SKIP' })
     expect(seasonReducer(done, { type: 'START', result: makeResult(2) })).toBe(done)
     expect(seasonReducer(done, { type: 'SKIP' })).toBe(done)
@@ -93,9 +94,18 @@ describe('SeasonView playback', () => {
     assists: Number(screen.getByTestId('count-assists').textContent),
   })
 
-  it('reveals one jornada at a time and ends on the season totals', () => {
+  const begin = () => act(() => screen.getByRole('button', { name: pt.seasonBegin }).click())
+
+  it('waits for COMEÇAR ÉPOCA, then reveals one jornada at a time and ends on the season totals', () => {
     render(<Harness season={result} />)
     expect(screen.getByText(pt.round(0, 34))).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: pt.seasonBegin })).toHaveFocus()
+    act(() => vi.advanceTimersByTime(ROUND_MS * 5))
+    expect(screen.getByText(pt.round(0, 34))).toBeInTheDocument() // nothing plays yet
+    expect(screen.queryByRole('button', { name: pt.skip })).not.toBeInTheDocument()
+
+    begin()
+    expect(screen.queryByRole('button', { name: pt.seasonBegin })).not.toBeInTheDocument()
     act(() => vi.advanceTimersByTime(ROUND_MS * 10))
     expect(screen.getByText(pt.round(10, 34))).toBeInTheDocument()
     expect(counters().matches).toBeLessThanOrEqual(10)
@@ -133,6 +143,7 @@ describe('SeasonView playback', () => {
 
   it('SALTAR jumps to the end', () => {
     render(<Harness season={result} />)
+    begin()
     act(() => screen.getByRole('button', { name: pt.skip }).click())
     expect(screen.getByText(pt.round(34, 34))).toBeInTheDocument()
     expect(counters().goals).toBe(result.userLine.goals)
@@ -141,6 +152,7 @@ describe('SeasonView playback', () => {
 
   it('pops up the season image at the end, and saves it', async () => {
     render(<Harness season={result} />)
+    begin()
     await act(async () => screen.getByRole('button', { name: pt.skip }).click())
 
     const dialog = screen.getByRole('dialog', { name: pt.shareDialogTitle })
@@ -169,6 +181,7 @@ describe('SeasonView playback', () => {
   it('says so when the image can\'t be made', async () => {
     vi.mocked(drawSeasonImage).mockRejectedValueOnce(new Error('no canvas'))
     render(<Harness season={result} />)
+    begin()
     await act(async () => screen.getByRole('button', { name: pt.skip }).click())
     expect(screen.getByRole('alert')).toHaveTextContent(pt.shareError)
     expect(screen.getByRole('button', { name: pt.shareDownload })).toBeDisabled()
@@ -176,6 +189,7 @@ describe('SeasonView playback', () => {
 
   it('shows the user in the scorer race even outside the top 5', () => {
     render(<Harness season={result} />)
+    begin()
     act(() => screen.getByRole('button', { name: pt.skip }).click())
     const race = screen.getByRole('region', { name: pt.topScorers })
     expect(within(race).getByText(pt.userStriker)).toBeInTheDocument()
@@ -205,7 +219,7 @@ describe('full flow (reduced motion)', () => {
     (_, el) => el?.tagName === 'DIV' && CLUB_INFO.some((c) => c.name === el.textContent),
   )
 
-  it('build → SIMULAR ÉPOCA → RODAR (spin) → season → play again, with the keyboard', async () => {
+  it('build → SIMULAR ÉPOCA → RODAR (spin) → COMEÇAR ÉPOCA → play again, with the keyboard', async () => {
     const user = userEvent.setup()
     render(<App rng={mulberry32(5)} />)
     await build(user)
@@ -227,7 +241,12 @@ describe('full flow (reduced motion)', () => {
     expect(screen.queryByRole('dialog', { name: pt.chooserTitle })).not.toBeInTheDocument()
     expect(clubBand()).toBeInTheDocument()
 
-    // reduced motion: straight to the end; the image pops up, Escape closes it onto JOGAR OUTRA VEZ
+    // the season waits for COMEÇAR ÉPOCA (focused); with reduced motion it then goes straight to the end
+    expect(screen.getByText(pt.round(0, 34))).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: pt.seasonBegin })).toHaveFocus()
+    await user.keyboard('{Enter}')
+
+    // the image pops up; Escape closes it onto JOGAR OUTRA VEZ
     await screen.findByRole('dialog', { name: pt.shareDialogTitle }, { timeout: 3000 })
     expect(screen.getByText(pt.round(34, 34))).toBeInTheDocument()
     await user.keyboard('{Escape}')

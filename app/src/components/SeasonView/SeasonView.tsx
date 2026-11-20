@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type Dispatch } from 'react'
 import { CLUB_INFO } from '../../data/clubs'
 import type { Slots } from '../../game/overall'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { pt } from '../../i18n/pt'
 import type { SeasonAction, SeasonState } from '../../season/seasonReducer'
 import type { SeasonResult } from '../../sim/types'
@@ -30,14 +31,11 @@ interface Props {
 // Everything shown here was already simulated; this only decides how much of it to show.
 export function SeasonView({ state, dispatch, slots, onPlayAgain }: Props) {
   const { phase, result, roundsShown } = state
-  const titleRef = useRef<HTMLHeadingElement>(null)
 
-  // Focus the title when the screen opens, unless it opens on the final card (reduced motion):
-  // then the card's own focus (JOGAR OUTRA VEZ) must win.
-  const openedDone = useRef(phase === 'done')
-  useEffect(() => {
-    if (!openedDone.current) titleRef.current?.focus()
-  }, [])
+  const reduced = usePrefersReducedMotion()
+  // The screen opens waiting for COMEÇAR ÉPOCA, so that button gets the focus.
+  const beginRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => beginRef.current?.focus(), [])
 
   // When the season ends, draw its image once and pop it up. Both pieces of state remember which
   // season they belong to, so a new season starts with a fresh image and an open pop-up.
@@ -82,7 +80,7 @@ export function SeasonView({ state, dispatch, slots, onPlayAgain }: Props) {
     <div className={styles.screen} role="dialog" aria-modal="true" aria-labelledby="season-title">
       <div className={styles.inner}>
         <header className={styles.header}>
-          <h2 id="season-title" ref={titleRef} tabIndex={-1} className={styles.title}>
+          <h2 id="season-title" tabIndex={-1} className={styles.title}>
             {pt.seasonTitle}
           </h2>
           <div className={styles.clubBand} style={{ background: club?.primary, color: club?.secondary }}>
@@ -118,6 +116,16 @@ export function SeasonView({ state, dispatch, slots, onPlayAgain }: Props) {
           </div>
         </dl>
 
+        {phase === 'ready' && (
+          <button
+            ref={beginRef}
+            type="button"
+            className={`${styles.skip} ${styles.begin}`}
+            onClick={() => dispatch({ type: 'BEGIN', skipPlayback: reduced })}
+          >
+            {pt.seasonBegin}
+          </button>
+        )}
         {phase === 'playing' && (
           <button type="button" className={styles.skip} onClick={() => dispatch({ type: 'SKIP' })}>
             {pt.skip}

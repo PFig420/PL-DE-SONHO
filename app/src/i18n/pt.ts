@@ -25,12 +25,14 @@ export const pt = {
   clubReel: 'CLUBE',
   strikerReel: 'JOGADOR',
   overall: 'GERAL',
+  creditSquads: 'Plantéis', // footer: "Plantéis: Wikipedia (CC BY-SA 4.0)"
+  creditAuthor: 'Built by Pedro Figueiredo', // footer, second line (English on purpose)
   figureLabel: 'Ponta de lança, equipado à medida que escolhes jogadores',
   noStriker: 'Carrega em RODAR para começar',
   closeResult: 'FECHAR',
   resultTitle: 'O TEU PONTA DE LANÇA',
   dataErrorTitle: 'Erro nos dados',
-  dataErrorHelp: 'Os dados dos pontas de lança têm problemas. Corrige data/squads.json.',
+  dataErrorHelp: 'Os dados dos pontas de lança têm problemas. Corrige data/squads.json e corre scripts/export_strikers.py.',
   chooseAttribute: (name: string) => `Escolhe um atributo para ${name}`,
   slotsRemaining: (n: number) =>
     n === 1 ? '1 VAGA POR PREENCHER' : `${n} VAGAS POR PREENCHER`,
@@ -58,6 +60,7 @@ export const pt = {
   penaltyMissed: 'penálti falhado',
   goalsLabel: 'Golos',
   assistsLabel: 'Assistências',
+  seasonBegin: 'COMEÇAR ÉPOCA',
   skip: 'SALTAR',
   bolaDePrata: 'BOLA DE PRATA!',
   goalsByType: 'Golos por tipo',

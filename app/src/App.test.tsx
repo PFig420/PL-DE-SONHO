@@ -25,6 +25,17 @@ async function spinAndWait(user: ReturnType<typeof userEvent.setup>) {
   return screen.findByText(/Escolhe um atributo para/, undefined, { timeout: 3000 })
 }
 
+it('credits Wikipedia for the squads, with the licence', () => {
+  render(<App rng={mulberry32(1)} />)
+  const footer = screen.getByRole('contentinfo')
+  expect(footer).toHaveTextContent('Plantéis: Wikipedia (CC BY-SA 4.0)')
+  expect(within(footer).getByText('Built by Pedro Figueiredo')).toBeInTheDocument()
+  expect(within(footer).getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveAttribute(
+    'href',
+    'https://creativecommons.org/licenses/by-sa/4.0/',
+  )
+})
+
 describe('a whole game', () => {
   it('can be played with the mouse and finishes with the overall', async () => {
     const user = userEvent.setup()

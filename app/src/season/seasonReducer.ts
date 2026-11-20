@@ -5,6 +5,7 @@ import type { SeasonResult } from '../sim/types'
 
 export type SeasonPhase =
   | 'idle' // no season screen
+  | 'ready' // season screen open, waiting for COMEÇAR ÉPOCA
   | 'playing' // jornadas are being revealed one by one
   | 'done' // final card
 
@@ -15,8 +16,9 @@ export interface SeasonState {
 }
 
 export type SeasonAction =
-  // Only from idle (once per build). skipPlayback (reduced motion) goes straight to the end.
-  | { type: 'START'; result: SeasonResult; skipPlayback?: boolean }
+  | { type: 'START'; result: SeasonResult } // opens the season screen (only from idle, once per build)
+  // COMEÇAR ÉPOCA. skipPlayback (reduced motion) goes straight to the end.
+  | { type: 'BEGIN'; skipPlayback: boolean }
   | { type: 'TICK' } // reveal the next jornada
   | { type: 'SKIP' } // SALTAR: reveal everything
   | { type: 'CLOSE' } // leave the season screen
@@ -29,9 +31,12 @@ export function seasonReducer(state: SeasonState, action: SeasonAction): SeasonS
   switch (action.type) {
     case 'START':
       if (state.phase !== 'idle') return state
+      return { phase: 'ready', result: action.result, roundsShown: 0 }
+    case 'BEGIN':
+      if (state.phase !== 'ready') return state
       return action.skipPlayback
-        ? { phase: 'done', result: action.result, roundsShown: action.result.rounds.length }
-        : { phase: 'playing', result: action.result, roundsShown: 0 }
+        ? { ...state, phase: 'done', roundsShown: totalRounds(state) }
+        : { ...state, phase: 'playing' }
     case 'TICK': {
       if (state.phase !== 'playing') return state
       const roundsShown = state.roundsShown + 1

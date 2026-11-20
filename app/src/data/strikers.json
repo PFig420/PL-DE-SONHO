@@ -1,0 +1,797 @@
+[
+  {
+    "id": 25,
+    "name": "Mohamed Bouldini",
+    "number": "9",
+    "club": "Académico de Viseu",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 6,
+      "faro_de_golo": 5,
+      "passe": 4,
+      "jogo_aereo": 6,
+      "remate": 5,
+      "drible": 4
+    }
+  },
+  {
+    "id": 29,
+    "name": "André Clóvis",
+    "number": "33",
+    "club": "Académico de Viseu",
+    "ratings": {
+      "fisico": 7,
+      "velocidade": 6,
+      "faro_de_golo": 9,
+      "passe": 5,
+      "jogo_aereo": 6,
+      "remate": 8,
+      "drible": 6
+    }
+  },
+  {
+    "id": 31,
+    "name": "Paulinho",
+    "number": "77",
+    "club": "Académico de Viseu",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 5,
+      "faro_de_golo": 4,
+      "passe": 5,
+      "jogo_aereo": 4,
+      "remate": 5,
+      "drible": 4
+    }
+  },
+  {
+    "id": 63,
+    "name": "Vivaldo Semedo",
+    "number": "9",
+    "club": "Alverca",
+    "ratings": {
+      "fisico": 8,
+      "velocidade": 6,
+      "faro_de_golo": 6,
+      "passe": 6,
+      "jogo_aereo": 6,
+      "remate": 6,
+      "drible": 5
+    }
+  },
+  {
+    "id": 65,
+    "name": "Samy Merheg",
+    "number": "17",
+    "club": "Alverca",
+    "ratings": {
+      "fisico": 4,
+      "velocidade": 6,
+      "faro_de_golo": 5,
+      "passe": 4,
+      "jogo_aereo": 4,
+      "remate": 4,
+      "drible": 4
+    }
+  },
+  {
+    "id": 66,
+    "name": "Dawda Camara",
+    "number": "19",
+    "club": "Alverca",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 7,
+      "faro_de_golo": 5,
+      "passe": 4,
+      "jogo_aereo": 5,
+      "remate": 6,
+      "drible": 4
+    }
+  },
+  {
+    "id": 93,
+    "name": "Fally Mayulu",
+    "number": "9",
+    "club": "Arouca",
+    "ratings": {
+      "fisico": 8,
+      "velocidade": 3,
+      "faro_de_golo": 4,
+      "passe": 5,
+      "jogo_aereo": 5,
+      "remate": 4,
+      "drible": 3
+    }
+  },
+  {
+    "id": 95,
+    "name": "Iván Barbero",
+    "number": "17",
+    "club": "Arouca",
+    "ratings": {
+      "fisico": 8,
+      "velocidade": 5,
+      "faro_de_golo": 6,
+      "passe": 7,
+      "jogo_aereo": 6,
+      "remate": 5,
+      "drible": 4
+    }
+  },
+  {
+    "id": 97,
+    "name": "Dylan Nandín",
+    "number": "23",
+    "club": "Arouca",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 7,
+      "faro_de_golo": 4,
+      "passe": 3,
+      "jogo_aereo": 5,
+      "remate": 4,
+      "drible": 3
+    }
+  },
+  {
+    "id": 124,
+    "name": "Vangelis Pavlidis",
+    "number": "14",
+    "club": "Benfica",
+    "ratings": {
+      "fisico": 7,
+      "velocidade": 7,
+      "faro_de_golo": 9,
+      "passe": 8,
+      "jogo_aereo": 6,
+      "remate": 9,
+      "drible": 7
+    }
+  },
+  {
+    "id": 126,
+    "name": "Jhon Durán",
+    "number": "22",
+    "club": "Benfica",
+    "ratings": {
+      "fisico": 7,
+      "velocidade": 5,
+      "faro_de_golo": 7,
+      "passe": 5,
+      "jogo_aereo": 8,
+      "remate": 7,
+      "drible": 5
+    }
+  },
+  {
+    "id": 128,
+    "name": "Anísio Cabral",
+    "number": "72",
+    "club": "Benfica",
+    "ratings": {
+      "fisico": 7,
+      "velocidade": 5,
+      "faro_de_golo": 6,
+      "passe": 3,
+      "jogo_aereo": 7,
+      "remate": 5,
+      "drible": 3
+    }
+  },
+  {
+    "id": 157,
+    "name": "Fran Navarro",
+    "number": "9",
+    "club": "Braga",
+    "ratings": {
+      "fisico": 5,
+      "velocidade": 5,
+      "faro_de_golo": 8,
+      "passe": 4,
+      "jogo_aereo": 5,
+      "remate": 8,
+      "drible": 5
+    }
+  },
+  {
+    "id": 158,
+    "name": "Pau Víctor",
+    "number": "10",
+    "club": "Braga",
+    "ratings": {
+      "fisico": 5,
+      "velocidade": 6,
+      "faro_de_golo": 6,
+      "passe": 9,
+      "jogo_aereo": 5,
+      "remate": 7,
+      "drible": 7
+    }
+  },
+  {
+    "id": 160,
+    "name": "Jovan Milošević",
+    "number": "17",
+    "club": "Braga",
+    "ratings": {
+      "fisico": 7,
+      "velocidade": 5,
+      "faro_de_golo": 6,
+      "passe": 4,
+      "jogo_aereo": 6,
+      "remate": 5,
+      "drible": 4
+    }
+  },
+  {
+    "id": 161,
+    "name": "Jonas Wind",
+    "number": "19",
+    "club": "Braga",
+    "ratings": {
+      "fisico": 9,
+      "velocidade": 4,
+      "faro_de_golo": 7,
+      "passe": 5,
+      "jogo_aereo": 8,
+      "remate": 6,
+      "drible": 4
+    }
+  },
+  {
+    "id": 196,
+    "name": "Henrique Araújo",
+    "number": "9",
+    "club": "Casa Pia",
+    "ratings": {
+      "fisico": 5,
+      "velocidade": 5,
+      "faro_de_golo": 5,
+      "passe": 4,
+      "jogo_aereo": 5,
+      "remate": 6,
+      "drible": 6
+    }
+  },
+  {
+    "id": 198,
+    "name": "Evans Maurin",
+    "number": "17",
+    "club": "Casa Pia",
+    "ratings": {
+      "fisico": 4,
+      "velocidade": 4,
+      "faro_de_golo": 3,
+      "passe": 4,
+      "jogo_aereo": 3,
+      "remate": 4,
+      "drible": 3
+    }
+  },
+  {
+    "id": 199,
+    "name": "Alassana Jatta",
+    "number": "20",
+    "club": "Casa Pia",
+    "ratings": {
+      "fisico": 7,
+      "velocidade": 6,
+      "faro_de_golo": 3,
+      "passe": 2,
+      "jogo_aereo": 6,
+      "remate": 3,
+      "drible": 3
+    }
+  },
+  {
+    "id": 202,
+    "name": "Cassiano",
+    "number": "90",
+    "club": "Casa Pia",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 6,
+      "faro_de_golo": 5,
+      "passe": 6,
+      "jogo_aereo": 5,
+      "remate": 4,
+      "drible": 5
+    }
+  },
+  {
+    "id": 229,
+    "name": "André Lacximicant",
+    "number": "7",
+    "club": "Estoril Praia",
+    "ratings": {
+      "fisico": 7,
+      "velocidade": 5,
+      "faro_de_golo": 4,
+      "passe": 4,
+      "jogo_aereo": 5,
+      "remate": 5,
+      "drible": 5
+    }
+  },
+  {
+    "id": 232,
+    "name": "Yanis Begraoui",
+    "number": "14",
+    "club": "Estoril Praia",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 7,
+      "faro_de_golo": 8,
+      "passe": 6,
+      "jogo_aereo": 7,
+      "remate": 8,
+      "drible": 7
+    }
+  },
+  {
+    "id": 234,
+    "name": "Israel Salazar",
+    "number": "38",
+    "club": "Estoril Praia",
+    "ratings": {
+      "fisico": 4,
+      "velocidade": 5,
+      "faro_de_golo": 3,
+      "passe": 6,
+      "jogo_aereo": 4,
+      "remate": 5,
+      "drible": 5
+    }
+  },
+  {
+    "id": 260,
+    "name": "Jeremy Arévalo",
+    "number": "29",
+    "club": "Estrela da Amadora",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 6,
+      "faro_de_golo": 4,
+      "passe": 4,
+      "jogo_aereo": 5,
+      "remate": 6,
+      "drible": 5
+    }
+  },
+  {
+    "id": 261,
+    "name": "Leandro Antonetti",
+    "number": "37",
+    "club": "Estrela da Amadora",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 7,
+      "faro_de_golo": 7,
+      "passe": 5,
+      "jogo_aereo": 5,
+      "remate": 7,
+      "drible": 6
+    }
+  },
+  {
+    "id": 263,
+    "name": "René Mitongo",
+    "number": "49",
+    "club": "Estrela da Amadora",
+    "ratings": {
+      "fisico": 5,
+      "velocidade": 7,
+      "faro_de_golo": 3,
+      "passe": 3,
+      "jogo_aereo": 4,
+      "remate": 4,
+      "drible": 3
+    }
+  },
+  {
+    "id": 264,
+    "name": "Henrique Poniewas",
+    "number": "72",
+    "club": "Estrela da Amadora",
+    "ratings": {
+      "fisico": 5,
+      "velocidade": 5,
+      "faro_de_golo": 4,
+      "passe": 3,
+      "jogo_aereo": 6,
+      "remate": 4,
+      "drible": 4
+    }
+  },
+  {
+    "id": 293,
+    "name": "Umar Abubakar",
+    "number": "9",
+    "club": "Famalicão",
+    "ratings": {
+      "fisico": 4,
+      "velocidade": 5,
+      "faro_de_golo": 3,
+      "passe": 2,
+      "jogo_aereo": 6,
+      "remate": 4,
+      "drible": 3
+    }
+  },
+  {
+    "id": 297,
+    "name": "Patricio Salas",
+    "number": "33",
+    "club": "Famalicão",
+    "ratings": {
+      "fisico": 5,
+      "velocidade": 4,
+      "faro_de_golo": 3,
+      "passe": 4,
+      "jogo_aereo": 4,
+      "remate": 5,
+      "drible": 4
+    }
+  },
+  {
+    "id": 298,
+    "name": "Georgios Koutsias",
+    "number": "70",
+    "club": "Famalicão",
+    "ratings": {
+      "fisico": 7,
+      "velocidade": 7,
+      "faro_de_golo": 7,
+      "passe": 5,
+      "jogo_aereo": 6,
+      "remate": 7,
+      "drible": 6
+    }
+  },
+  {
+    "id": 326,
+    "name": "Walace França",
+    "number": "9",
+    "club": "Gil Vicente",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 6,
+      "faro_de_golo": 5,
+      "passe": 6,
+      "jogo_aereo": 6,
+      "remate": 7,
+      "drible": 6
+    }
+  },
+  {
+    "id": 329,
+    "name": "Héctor Hernández",
+    "number": "23",
+    "club": "Gil Vicente",
+    "ratings": {
+      "fisico": 5,
+      "velocidade": 5,
+      "faro_de_golo": 6,
+      "passe": 7,
+      "jogo_aereo": 5,
+      "remate": 6,
+      "drible": 6
+    }
+  },
+  {
+    "id": 332,
+    "name": "Mohamed Kaba",
+    "number": "99",
+    "club": "Gil Vicente",
+    "ratings": {
+      "fisico": 4,
+      "velocidade": 5,
+      "faro_de_golo": 4,
+      "passe": 5,
+      "jogo_aereo": 4,
+      "remate": 4,
+      "drible": 4
+    }
+  },
+  {
+    "id": 359,
+    "name": "José Melro",
+    "number": "9",
+    "club": "Marítimo",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 7,
+      "faro_de_golo": 4,
+      "passe": 7,
+      "jogo_aereo": 4,
+      "remate": 5,
+      "drible": 7
+    }
+  },
+  {
+    "id": 362,
+    "name": "Adrián Butzke",
+    "number": "17",
+    "club": "Marítimo",
+    "ratings": {
+      "fisico": 9,
+      "velocidade": 4,
+      "faro_de_golo": 3,
+      "passe": 6,
+      "jogo_aereo": 7,
+      "remate": 5,
+      "drible": 6
+    }
+  },
+  {
+    "id": 366,
+    "name": "Maurice Boakye",
+    "number": "90",
+    "club": "Marítimo",
+    "ratings": {
+      "fisico": 5,
+      "velocidade": 6,
+      "faro_de_golo": 5,
+      "passe": 4,
+      "jogo_aereo": 5,
+      "remate": 6,
+      "drible": 6
+    }
+  },
+  {
+    "id": 390,
+    "name": "Alexandre Parsemain",
+    "number": "9",
+    "club": "Moreirense",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 7,
+      "faro_de_golo": 5,
+      "passe": 6,
+      "jogo_aereo": 5,
+      "remate": 7,
+      "drible": 6
+    }
+  },
+  {
+    "id": 395,
+    "name": "Leonardo Vonić",
+    "number": "79",
+    "club": "Moreirense",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 5,
+      "faro_de_golo": 7,
+      "passe": 5,
+      "jogo_aereo": 6,
+      "remate": 6,
+      "drible": 5
+    }
+  },
+  {
+    "id": 397,
+    "name": "Yan Maranhão",
+    "number": "99",
+    "club": "Moreirense",
+    "ratings": {
+      "fisico": 5,
+      "velocidade": 6,
+      "faro_de_golo": 4,
+      "passe": 5,
+      "jogo_aereo": 4,
+      "remate": 5,
+      "drible": 6
+    }
+  },
+  {
+    "id": 422,
+    "name": "Allen Obando",
+    "number": "9",
+    "club": "Nacional",
+    "ratings": {
+      "fisico": 5,
+      "velocidade": 5,
+      "faro_de_golo": 3,
+      "passe": 5,
+      "jogo_aereo": 4,
+      "remate": 4,
+      "drible": 3
+    }
+  },
+  {
+    "id": 452,
+    "name": "Samu Aghehowa",
+    "number": "9",
+    "club": "Porto",
+    "ratings": {
+      "fisico": 9,
+      "velocidade": 6,
+      "faro_de_golo": 5,
+      "passe": 4,
+      "jogo_aereo": 8,
+      "remate": 8,
+      "drible": 5
+    }
+  },
+  {
+    "id": 455,
+    "name": "André Silva",
+    "number": "19",
+    "club": "Porto",
+    "ratings": {
+      "fisico": 7,
+      "velocidade": 4,
+      "faro_de_golo": 4,
+      "passe": 6,
+      "jogo_aereo": 5,
+      "remate": 5,
+      "drible": 6
+    }
+  },
+  {
+    "id": 456,
+    "name": "Santiago Giménez",
+    "number": "29",
+    "club": "Porto",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 7,
+      "faro_de_golo": 9,
+      "passe": 5,
+      "jogo_aereo": 6,
+      "remate": 8,
+      "drible": 7
+    }
+  },
+  {
+    "id": 487,
+    "name": "Tamble Monteiro",
+    "number": "9",
+    "club": "Rio Ave",
+    "ratings": {
+      "fisico": 8,
+      "velocidade": 4,
+      "faro_de_golo": 3,
+      "passe": 5,
+      "jogo_aereo": 6,
+      "remate": 5,
+      "drible": 3
+    }
+  },
+  {
+    "id": 488,
+    "name": "Jalen Blesa",
+    "number": "11",
+    "club": "Rio Ave",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 6,
+      "faro_de_golo": 6,
+      "passe": 5,
+      "jogo_aereo": 5,
+      "remate": 7,
+      "drible": 5
+    }
+  },
+  {
+    "id": 489,
+    "name": "Radek Šiler",
+    "number": "21",
+    "club": "Rio Ave",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 3,
+      "faro_de_golo": 4,
+      "passe": 4,
+      "jogo_aereo": 5,
+      "remate": 4,
+      "drible": 3
+    }
+  },
+  {
+    "id": 513,
+    "name": "Luis Fernando",
+    "number": "7",
+    "club": "Santa Clara",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 7,
+      "faro_de_golo": 5,
+      "passe": 5,
+      "jogo_aereo": 5,
+      "remate": 6,
+      "drible": 4
+    }
+  },
+  {
+    "id": 514,
+    "name": "Gonçalo Paciência",
+    "number": "9",
+    "club": "Santa Clara",
+    "ratings": {
+      "fisico": 8,
+      "velocidade": 2,
+      "faro_de_golo": 7,
+      "passe": 5,
+      "jogo_aereo": 6,
+      "remate": 6,
+      "drible": 4
+    }
+  },
+  {
+    "id": 555,
+    "name": "Fotis Ioannidis",
+    "number": "7",
+    "club": "Sporting CP",
+    "ratings": {
+      "fisico": 9,
+      "velocidade": 7,
+      "faro_de_golo": 7,
+      "passe": 4,
+      "jogo_aereo": 8,
+      "remate": 8,
+      "drible": 5
+    }
+  },
+  {
+    "id": 556,
+    "name": "Rafael Nel",
+    "number": "9",
+    "club": "Sporting CP",
+    "ratings": {
+      "fisico": 5,
+      "velocidade": 5,
+      "faro_de_golo": 4,
+      "passe": 5,
+      "jogo_aereo": 4,
+      "remate": 6,
+      "drible": 4
+    }
+  },
+  {
+    "id": 562,
+    "name": "Luis Suárez",
+    "number": "97",
+    "club": "Sporting CP",
+    "ratings": {
+      "fisico": 7,
+      "velocidade": 7,
+      "faro_de_golo": 9,
+      "passe": 8,
+      "jogo_aereo": 5,
+      "remate": 10,
+      "drible": 8
+    }
+  },
+  {
+    "id": 593,
+    "name": "Arnel Jakupović",
+    "number": "9",
+    "club": "Vitória de Guimarães",
+    "ratings": {
+      "fisico": 7,
+      "velocidade": 4,
+      "faro_de_golo": 5,
+      "passe": 4,
+      "jogo_aereo": 7,
+      "remate": 6,
+      "drible": 3
+    }
+  },
+  {
+    "id": 596,
+    "name": "Alioune Ndoye",
+    "number": "24",
+    "club": "Vitória de Guimarães",
+    "ratings": {
+      "fisico": 6,
+      "velocidade": 6,
+      "faro_de_golo": 5,
+      "passe": 3,
+      "jogo_aereo": 8,
+      "remate": 4,
+      "drible": 2
+    }
+  }
+]

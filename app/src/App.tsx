@@ -13,7 +13,6 @@ import { CLUB_INFO } from './data/clubs'
 import { checkData, clubInfoByName, clubs, strikerById, strikers } from './data/strikers'
 import { SeasonView } from './components/SeasonView/SeasonView'
 import { gameReducer, initialState } from './game/reducer'
-import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion'
 import { initialSeasonState, seasonReducer } from './season/seasonReducer'
 import { simulateSeason } from './sim/season'
 import type { Ratings } from './sim/types'
@@ -34,7 +33,6 @@ export default function App({ rng = Math.random }: { rng?: () => number }) {
   const [resultClosed, setResultClosed] = useState(false)
   // SIMULAR ÉPOCA opens the club pop-up; the season starts once a club is chosen there
   const [choosingClub, setChoosingClub] = useState(false)
-  const reducedMotion = usePrefersReducedMotion()
   const [season, seasonDispatch] = useReducer(seasonReducer, undefined, initialSeasonState)
 
   if (dataErrors.length > 0) {
@@ -102,7 +100,7 @@ export default function App({ rng = Math.random }: { rng?: () => number }) {
       rng,
     })
     setChoosingClub(false)
-    seasonDispatch({ type: 'START', result, skipPlayback: reducedMotion })
+    seasonDispatch({ type: 'START', result })
   }
   // the club a RODAR spin lands on, decided here (the wheel only shows it)
   const randomClub = () => CLUB_INFO[Math.floor(rng() * CLUB_INFO.length)].name
@@ -156,6 +154,21 @@ export default function App({ rng = Math.random }: { rng?: () => number }) {
           <SummaryPanel slots={state.slots} />
         </div>
       </main>
+      {/* the squads come from Wikipedia (CC BY-SA 4.0), which requires credit */}
+      <footer className={styles.credits}>
+        <p>
+          {pt.creditSquads}:{' '}
+          <a href="https://en.wikipedia.org" target="_blank" rel="noreferrer">
+            Wikipedia
+          </a>{' '}
+          (
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
+            CC BY-SA 4.0
+          </a>
+          )
+        </p>
+        <p>{pt.creditAuthor}</p>
+      </footer>
       {phase === 'finished' && !resultClosed && !choosingClub && season.phase === 'idle' && (
         <ResultOverlay
           slots={state.slots}

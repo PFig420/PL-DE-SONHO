@@ -96,6 +96,11 @@
   letter-spacing: 0.15em;
   cursor: pointer;
 }
+.begin {
+  border: 0;
+  background: var(--glow);
+  color: #04110f;
+}
 .columns {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);

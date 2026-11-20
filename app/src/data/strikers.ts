@@ -1,32 +1,18 @@
-import squads from '../../../data/squads.json'
-import { ATTRIBUTE_KEYS, type AttributeKey } from './attributes'
+// strikers.json is written by scripts/export_strikers.py from data/squads.json (first-team PL
+// players only). Don't edit it by hand: change data/squads.json and rerun the script.
+import strikersJson from './strikers.json'
+import type { AttributeKey } from './attributes'
 import { CLUB_INFO } from './clubs'
 import type { Striker } from './types'
 import { validateClubs, validateStrikers } from './validate'
 
-// Only the fields we read from the JSON. Ratings only exist on strikers.
-type RawPlayer = {
-  id: number
-  status: string
-  number: string
-  name: string
-  position: string
-} & Partial<Record<AttributeKey, number>>
+// A missing rating is left out of the JSON; it stays undefined so validateStrikers can report it.
+type RawStriker = Omit<Striker, 'ratings'> & { ratings: Partial<Record<AttributeKey, number>> }
 
-type RawClub = { club: string; players: RawPlayer[] }
-
-export const strikers: Striker[] = (squads as RawClub[]).flatMap((c) =>
-  c.players
-    .filter((p) => p.position === 'PL' && p.status === 'first_team')
-    .map((p) => ({
-      id: p.id,
-      name: p.name,
-      number: p.number,
-      club: c.club,
-      // Missing ratings stay undefined so validateStrikers can report them.
-      ratings: Object.fromEntries(ATTRIBUTE_KEYS.map((k) => [k, p[k]])) as Record<AttributeKey, number>,
-    })),
-)
+export const strikers: Striker[] = (strikersJson as RawStriker[]).map((s) => ({
+  ...s,
+  ratings: s.ratings as Record<AttributeKey, number>,
+}))
 
 // Clubs that have at least one striker, in the same order as CLUB_INFO.
 export const clubs = CLUB_INFO.filter((c) => strikers.some((s) => s.club === c.name))

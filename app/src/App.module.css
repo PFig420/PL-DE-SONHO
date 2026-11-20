@@ -54,3 +54,17 @@
   letter-spacing: 0.15em;
   cursor: pointer;
 }
+
+/* data credit at the bottom of the page */
+.credits {
+  padding: 0 16px 20px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.credits p {
+  margin: 0 0 4px;
+}
+.credits a {
+  color: var(--muted);
+}
