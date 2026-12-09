@@ -17,7 +17,7 @@ export const categoryLabels: Record<Category, string> = {
 }
 
 export const pt = {
-  logo: 'GOAT-PT',
+  logo: 'PL DE SONHO',
   position: 'PONTA DE LANÇA',
   spin: 'RODAR',
   reset: 'RECOMEÇAR',
@@ -76,8 +76,8 @@ export const pt = {
   shareImageAlt: 'Imagem da época: o teu ponta de lança, a época, a construção e os melhores marcadores',
   shareBusy: 'A PREPARAR…',
   shareError: 'Não foi possível criar a imagem.',
-  shareTitle: 'A minha época no GOAT-PT',
-  shareFileName: 'goat-pt-epoca.png',
+  shareTitle: 'A minha época no PL de Sonho',
+  shareFileName: 'pl-de-sonho-epoca.png',
   shareHeading: 'A MINHA ÉPOCA',
   shareLeague: 'LIGA PORTUGAL 2026/27',
   shareBuild: 'A CONSTRUÇÃO',

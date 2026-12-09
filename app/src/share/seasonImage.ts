@@ -95,7 +95,7 @@ export async function drawSeasonImage(input: SeasonImageInput, env: CanvasEnv): 
   ctx.fillRect(0, 0, IMAGE_W, IMAGE_H)
 
   // header
-  text('GOAT-PT', M, 100, 44, C.glow, { weight: 700, spacing: 6 })
+  text('PL DE SONHO', M, 100, 44, C.glow, { weight: 700, spacing: 6 })
   text(pt.shareLeague, IMAGE_W - M, 100, 28, C.muted, { align: 'right', spacing: 3 })
   text(pt.shareHeading, M, 175, 64, C.text, { weight: 700, spacing: 4 })
 
