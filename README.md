@@ -2,7 +2,7 @@
 
 A "build your striker" browser game for Liga Portugal 2026/27, in Portuguese (Portugal).
 
-**Play it:** https://xi-de-sonho.pages.dev
+**Play it:** https://xi-de-sonho.palexandre09.workers.dev/
 
 You spin a reel of the league's 18 clubs, then a reel of that club's real strikers, and give the striker's rating to one of seven attributes. After seven spins you have a striker with an overall rating. Then you pick a club for him, or spin for one, and the game simulates a full 34-round season with him in the team. It plays the season back round by round, and ends on his goals, his place in the top-scorer race, and an image you can download or share.
 
