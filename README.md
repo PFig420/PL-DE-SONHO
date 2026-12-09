@@ -2,7 +2,7 @@
 
 A "build your striker" browser game for Liga Portugal 2026/27, in Portuguese (Portugal).
 
-**Play it:** https://xi-de-sonho.palexandre09.workers.dev/
+**Play it:** https://xi-de-sonho.pedrofigueiredoproject.workers.dev
 
 You spin a reel of the league's 18 clubs, then a reel of that club's real strikers, and give the striker's rating to one of seven attributes. After seven spins you have a striker with an overall rating. Then you pick a club for him, or spin for one, and the game simulates a full 34-round season with him in the team. It plays the season back round by round, and ends on his goals, his place in the top-scorer race, and an image you can download or share.
 
@@ -14,7 +14,7 @@ You spin a reel of the league's 18 clubs, then a reel of that club's real strike
 - **A player figure that dresses up as you build.** Each attribute you fill unlocks part of the kit in the chosen club's colours and pattern. One base picture is recoloured in the browser through luminance masks and CSS blend modes. The masks were generated offline with a Python script (NumPy, SciPy, Pillow).
 - **A shareable season image.** A 1080×1920 PNG is drawn on a canvas. The drawing code takes its canvas from an injected environment, so the same code also runs outside the browser, under Node.
 - **Accessibility.** The reels and the season playback respect reduced-motion settings, and the dialogs trap focus and close with Escape.
-- **Tests.** Vitest and React Testing Library cover the game rules, the simulation and the components. The site is hosted on Cloudflare Pages.
+- **Tests.** Vitest and React Testing Library cover the game rules, the simulation and the components. The site is hosted on Cloudflare Workers.
 
 ## Running it
 
